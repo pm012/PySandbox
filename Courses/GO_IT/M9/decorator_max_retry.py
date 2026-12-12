@@ -11,8 +11,8 @@ def re_try(n: int = 3):
         raise ValueError("n must be greater than 0")
     
     def decorator(func: Callable[..., Any])-> Callable[..., Any]:
-       @functools.wraps(func)
-       def sync_wrapper(*args: Any, **kwargs: Any)-> Any:            
+        @functools.wraps(func)
+        def sync_wrapper(*args: Any, **kwargs: Any)-> Any:            
             for i in range(n):
                 try:
                     return func(*args, **kwargs)
@@ -20,6 +20,7 @@ def re_try(n: int = 3):
                     print(f"[SYNC] Attempt {i + 1} failed: {e}")
                     if i == n - 1:
                         raise
+        return sync_wrapper
     return decorator
 
 @re_try(3)
@@ -32,7 +33,7 @@ def sync_flaky_task(x: int)-> str:
     return f"Success on attempt {attempts_counter}! Result: {x}"
 
 
-async def main():
+def main():
     print("---Test1: Synchronous function with success on the 3rd attempt---")
     re_sync = sync_flaky_task(42)
     print("Result: ", re_sync, "\n")
