@@ -24,7 +24,7 @@ def home():
 
 @app.route("/toppers")
 def toppers():
-    top = df[df["Persent"] >= 80 ]
+    top = df[df["Percent"] >= 80 ]
     return top.to_html(index=False)
 
 @app.route("/stats")
